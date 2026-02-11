@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate synthetic data + reference
+        run: |
+          python -m src.data.generate_synth --out data/sample/transactions.csv --rows 3000
+          python -m src.data.generate_synth --out data/reference/reference.csv --rows 3000 --seed 123
+
+      - name: Train model (quality gate)
+        run: |
+          python -m src.ml.train_torch --data data/sample/transactions.csv
+
+      - name: Run tests
+        run: |
+          pytest -q

@@ -1,0 +1,18 @@
+required_columns:
+  - amount
+  - hour
+  - account_age_days
+  - tx_count_24h
+  - device
+  - country
+  - label
+
+numerical_ranges:
+  amount: [0, 100000]
+  hour: [0, 23]
+  account_age_days: [0, 3650]
+  tx_count_24h: [0, 500]
+
+categorical_allowed:
+  device: ["mobile", "web", "tablet"]
+  country: ["GB", "US", "IN", "DE", "FR", "ES", "NL", "SE", "NO", "IE"]

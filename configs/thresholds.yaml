@@ -1,0 +1,11 @@
+model_quality:
+  min_roc_auc: 0.75
+  min_precision: 0.65
+  min_recall: 0.55
+
+drift:
+  psi_threshold: 0.2
+  ks_pvalue_min: 0.01
+
+api:
+  max_p95_latency_ms: 250
